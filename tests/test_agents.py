@@ -10,7 +10,7 @@ from langchain_core.messages.base import BaseMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 from langgraph.checkpoint.memory import MemorySaver
 
-from custom_support import create_handoff_tool, create_swarm
+from custom_support import create_handoff_tool, create_orchestrator
 
 if TYPE_CHECKING:
     from langchain_core.runnables.config import RunnableConfig
@@ -45,7 +45,7 @@ class FakeChatModel(BaseChatModel):
         return self
 
 
-def test_basic_swarm() -> None:
+def test_basic_system() -> None:
     # Create fake responses for the model
     recorded_messages = [
         AIMessage(
@@ -120,7 +120,7 @@ def test_basic_swarm() -> None:
     )
 
     checkpointer = MemorySaver()
-    workflow = create_swarm([alice, bob], default_active_agent="Alice")  # type: ignore[list-item]
+    workflow = create_orchestrator([alice, bob], default_active_agent="Alice")  # type: ignore[list-item]
     app = workflow.compile(checkpointer=checkpointer)
 
     config: RunnableConfig = {"configurable": {"thread_id": "1"}}
@@ -152,11 +152,11 @@ def test_basic_swarm() -> None:
     assert turn_2["active_agent"] == "Alice"
 
 
-def test_basic_swarm_pydantic() -> None:
-    """Test a basic swarm with Pydantic state schema."""
+def test_basic_system_pydantic() -> None:
+    """Test a basic system with Pydantic state schema."""
 
-    class SwarmState(AgentState):
-        """State schema for the multi-agent swarm."""
+    class AgentWorkflowState(AgentState):
+        """State schema for the multi-agent system."""
 
         # NOTE: this state field is optional and is not expected to be provided by the
         # user.
@@ -225,7 +225,7 @@ def test_basic_swarm_pydantic() -> None:
         tools=[add, create_handoff_tool(agent_name="Bob")],
         system_prompt="You are Alice, an addition expert.",
         name="Alice",
-        state_schema=SwarmState,
+        state_schema=AgentWorkflowState,
     )
 
     bob = create_agent(
@@ -238,11 +238,11 @@ def test_basic_swarm_pydantic() -> None:
         ],
         system_prompt="You are Bob, you speak like a pirate.",
         name="Bob",
-        state_schema=SwarmState,
+        state_schema=AgentWorkflowState,
     )
 
     checkpointer = MemorySaver()
-    workflow = create_swarm([alice, bob], default_active_agent="Alice")  # type: ignore[list-item]
+    workflow = create_orchestrator([alice, bob], default_active_agent="Alice")  # type: ignore[list-item]
     app = workflow.compile(checkpointer=checkpointer)
 
     config: RunnableConfig = {"configurable": {"thread_id": "1"}}

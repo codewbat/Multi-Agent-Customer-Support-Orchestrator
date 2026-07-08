@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 from langgraph.checkpoint.memory import InMemorySaver
 from langchain.agents import create_agent
-from custom_support import create_handoff_tool, create_swarm
+from custom_support import create_handoff_tool, create_orchestrator
 
 # Load environment variables
 load_dotenv()
@@ -18,10 +18,10 @@ def check_env():
         print("\nExiting since API key is required to run the agents.")
         sys.exit(1)
 
-def run_interactive_swarm():
+def run_interactive_system():
     check_env()
 
-    print("Initializing Customer Support Swarm agents...")
+    print("Initializing Customer Support System agents...")
     model = ChatOpenAI(model="gpt-4o", temperature=0.7)
 
     # Define tools for Refund Agent
@@ -99,8 +99,8 @@ def run_interactive_swarm():
         name="Technical_Support_Agent",
     )
 
-    # Compile the swarm
-    workflow = create_swarm(
+    # Compile the system workflow
+    workflow = create_orchestrator(
         [triage_agent, refund_agent, technical_agent],
         default_active_agent="Triage_Agent"
     )
@@ -109,7 +109,7 @@ def run_interactive_swarm():
     # Start chat loop
     config = {"configurable": {"thread_id": "customer_session_1"}}
     print("\n==============================================")
-    print("🧠 Customer Support Swarm is online!")
+    print("🧠 Customer Support System is online!")
     print("Ask any question. Type 'exit' or 'quit' to stop.")
     print("==============================================\n")
 
@@ -146,4 +146,4 @@ def run_interactive_swarm():
             print(f"\nAn error occurred: {e}\n")
 
 if __name__ == "__main__":
-    run_interactive_swarm()
+    run_interactive_system()

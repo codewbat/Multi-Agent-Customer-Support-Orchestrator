@@ -3,9 +3,9 @@ requires = ["pdm-backend"]
 build-backend = "pdm.backend"
 
 [project]
-name = "customer-support-swarm"
+name = "customer-support-system"
 version = "0.1.0"
-description = "A multi-agent customer support swarm system based on LangGraph Swarm"
+description = "A multi-agent customer support system based on LangGraph"
 license = "MIT"
 readme = "README.md"
 requires-python = ">=3.10"

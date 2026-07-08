@@ -1,7 +1,7 @@
 from langchain.agents import create_agent
 from langchain_openai import ChatOpenAI
 from langgraph.checkpoint.memory import InMemorySaver
-from custom_support import create_handoff_tool, create_swarm
+from custom_support import create_handoff_tool, create_orchestrator
 
 model = ChatOpenAI(model="gpt-4o", temperature=0.7)
 
@@ -80,8 +80,8 @@ technical_agent = create_agent(
     name="Technical_Support_Agent",
 )
 
-# Compile the swarm workflow
-workflow = create_swarm(
+# Compile the system workflow
+workflow = create_orchestrator(
     [triage_agent, refund_agent, technical_agent],
     default_active_agent="Triage_Agent"
 )

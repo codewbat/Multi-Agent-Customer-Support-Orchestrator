@@ -1,4 +1,4 @@
-# Customer Support Swarm Example
+# Customer Support Example
 
 This is an example implementation of a multi-agent customer support system using custom agents and workflows. 
 

@@ -1,8 +1,8 @@
-# 🧠 Customer Support Swarm - Multi-Agent AI System
+# 🧠 Customer Support System - Multi-Agent AI Orchestrator
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-An advanced, production-ready multi-agent customer support system built with **LangGraph Swarm** pattern. This system implements specialized AI agents (Triage, Refund, and Technical Support) that dynamically hand off conversations to each other while maintaining full conversation history and state.
+An advanced, production-ready multi-agent customer support system built with a decentralized routing pattern. This system implements specialized AI agents (Triage, Refund, and Technical Support) that dynamically hand off conversations to each other while maintaining full conversation history and state.
 
 ---
 
@@ -37,7 +37,7 @@ graph TD
 ## 🛠️ Tech Stack
 
 - **Language**: Python 3.11+
-- **Agent Framework**: [LangGraph](https://github.com/langchain-ai/langgraph) & Swarm pattern
+- **Agent Framework**: [LangGraph](https://github.com/langchain-ai/langgraph)
 - **LLM API**: OpenAI GPT-4o / ChatOpenAI
 - **Environment**: Dotenv for secure credentials management
 
@@ -47,8 +47,8 @@ graph TD
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/customer-support-swarm.git
-   cd customer-support-swarm
+   git clone https://github.com/yourusername/customer-support-system.git
+   cd customer-support-system
    ```
 
 2. **Set up a virtual environment:**
@@ -87,5 +87,4 @@ python run_customer_support.py
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-* **Original Library**: [langchain-ai/langgraph-swarm-py](https://github.com/langchain-ai/langgraph-swarm-py) (MIT License)
 * **Modifications & Extensions**: Added custom Triage, Refund, and Technical Support agents with tailored tools and dynamic handoff logic.

@@ -10,8 +10,8 @@ from typing_extensions import Any, TypeVar, Unpack
 from custom_support.handoff import get_handoff_destinations
 
 
-class SwarmState(MessagesState):
-    """State schema for the multi-agent swarm."""
+class AgentWorkflowState(MessagesState):
+    """State schema for the multi-agent system."""
 
     # NOTE: this state field is optional and is not expected to be provided by the user.
     # If a user does provide it, the graph will start from the specified active agent.
@@ -19,7 +19,7 @@ class SwarmState(MessagesState):
     active_agent: str | None
 
 
-StateSchema = TypeVar("StateSchema", bound=SwarmState)
+StateSchema = TypeVar("StateSchema", bound=AgentWorkflowState)
 StateSchemaType = type[StateSchema]
 
 
@@ -90,7 +90,7 @@ def add_active_agent_router(
         from langchain.checkpoint.memory import InMemorySaver
         from langchain.agents import create_agent
         from langgraph.graph import StateGraph
-        from langgraph_swarm import SwarmState, create_handoff_tool, add_active_agent_router
+        from custom_support import AgentWorkflowState, create_handoff_tool, add_active_agent_router
 
         def add(a: int, b: int) -> int:
             '''Add two numbers'''
@@ -123,7 +123,7 @@ def add_active_agent_router(
 
         checkpointer = InMemorySaver()
         workflow = (
-            StateGraph(SwarmState)
+            StateGraph(AgentWorkflowState)
             .add_node(alice, destinations=("Bob",))
             .add_node(bob, destinations=("Alice",))
         )
@@ -167,18 +167,18 @@ def add_active_agent_router(
     return builder
 
 
-def create_swarm(  # noqa: D417
+def create_orchestrator(  # noqa: D417
     agents: list[Pregel],
     *,
     default_active_agent: str,
-    state_schema: StateSchemaType = SwarmState,
+    state_schema: StateSchemaType = AgentWorkflowState,
     context_schema: type[Any] | None = None,
     **deprecated_kwargs: Unpack[DeprecatedKwargs],
 ) -> StateGraph:
-    """Create a multi-agent swarm.
+    """Create a multi-agent system.
 
     Args:
-        agents: List of agents to add to the swarm
+        agents: List of agents to add to the system
 
             An agent can be a LangGraph [`CompiledStateGraph`][langgraph.graph.state.CompiledStateGraph],
             a functional API [workflow][langgraph.func.entrypoint],
@@ -188,13 +188,13 @@ def create_swarm(  # noqa: D417
         context_schema: Specifies the schema for the context object that will be passed to the workflow.
 
     Returns:
-        A multi-agent swarm `StateGraph`.
+        A multi-agent system `StateGraph`.
 
     Example:
         ```python
         from langgraph.checkpoint.memory import InMemorySaver
         from langchain.agents import create_agent
-        from langgraph_swarm import create_handoff_tool, create_swarm
+        from custom_support import create_handoff_tool, create_orchestrator
 
         def add(a: int, b: int) -> int:
             '''Add two numbers'''
@@ -226,7 +226,7 @@ def create_swarm(  # noqa: D417
         )
 
         checkpointer = InMemorySaver()
-        workflow = create_swarm(
+        workflow = create_orchestrator(
             [alice, bob],
             default_active_agent="Alice"
         )
