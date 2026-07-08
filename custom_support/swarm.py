@@ -7,7 +7,7 @@ from langgraph.graph import START, MessagesState, StateGraph
 from langgraph.pregel import Pregel
 from typing_extensions import Any, TypeVar, Unpack
 
-from langgraph_swarm.handoff import get_handoff_destinations
+from custom_support.handoff import get_handoff_destinations
 
 
 class SwarmState(MessagesState):
