@@ -1,2 +1,3 @@
 def test_import() -> None:
-    """Test that the code can be imported."""
+    import custom_support
+    assert custom_support is not None

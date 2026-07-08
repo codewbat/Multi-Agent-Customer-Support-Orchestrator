@@ -1,35 +1,19 @@
-# Customer Support Example
+# Customer Support Swarm Example
 
-A simple example of building a customer support system using LangGraph Swarm. This example demonstrates how to create a system where agents can hand off conversations to other specialized agents.
+This is an example implementation of a multi-agent customer support system using custom agents and workflows. 
 
 ## Overview
 
-The system consists of two specialized agents:
-- **Flight Assistant**: Handles flight search and booking
-- **Hotel Assistant**: Handles hotel search and booking
+The system consists of three specialized agents:
+- **Triage Agent**: Routes user queries to appropriate specialists.
+- **Refund Agent**: Handles billing, returns, and payment queries.
+- **Technical Support Agent**: Troubleshooting software, crashes, and error messages.
 
-These agents can transfer control to each other using handoff tools, allowing for a seamless customer experience.
+These agents can dynamically transfer control to each other using handoff tools, allowing for a seamless support experience.
 
 ## Quickstart
 
+Run the main application:
 ```bash
-uvx --refresh --from "langgraph-cli[inmem]" --with-editable . --python 3.11 langgraph dev
+python ../../run_customer_support.py
 ```
-
-## Features
-
-- Agent handoff between specialized services
-- Mock data for flights and hotels
-- Reservation tracking by user ID
-- Built with LangGraph Swarm for agent orchestration
-
-## How It Works
-
-1. The system starts with the Flight Assistant as the default agent
-2. Agents can pass control using handoff tools (`transfer_to_hotel_assistant` and `transfer_to_flight_assistant`)
-3. User context and reservation information is maintained throughout handoffs
-4. Agents have access to specific tools related to their domain
-
-
-
-
