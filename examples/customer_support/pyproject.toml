@@ -1,7 +1,10 @@
 [project]
-name = "swarm-customer-support"
+name = "customer-support-agent-example"
 version = "0.0.1"
-description = "Simple customer support example using LangGraph Swarm."
+description = "Simple customer support example using LangGraph."
+authors = [
+    { name = "Kanishk Dutt Sharma" }
+]
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"

@@ -7,6 +7,9 @@ name = "customer-support-system"
 version = "0.1.0"
 description = "A multi-agent customer support system based on LangGraph"
 license = "MIT"
+authors = [
+    { name = "Kanishk Dutt Sharma" }
+]
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["langchain>=1,<2", "langchain-core>=1,<2", "langgraph>=1,<2"]
