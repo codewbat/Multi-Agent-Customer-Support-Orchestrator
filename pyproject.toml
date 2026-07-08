@@ -6,7 +6,6 @@ build-backend = "pdm.backend"
 name = "customer-support-system"
 version = "0.1.0"
 description = "A multi-agent customer support system based on LangGraph"
-license = "MIT"
 authors = [
     { name = "Kanishk Dutt Sharma" }
 ]

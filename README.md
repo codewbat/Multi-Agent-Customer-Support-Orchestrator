@@ -1,7 +1,5 @@
 # 🧠 Customer Support System - Multi-Agent AI Orchestrator
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-
 An advanced, production-ready multi-agent customer support system built with a decentralized routing pattern. This system implements specialized AI agents (Triage, Refund, and Technical Support) that dynamically hand off conversations to each other while maintaining full conversation history and state.
 
 ---
@@ -83,8 +81,6 @@ python run_customer_support.py
 
 ---
 
-## 📄 License
+## 🔒 Confidentiality Notice
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-* **Modifications & Extensions**: Added custom Triage, Refund, and Technical Support agents with tailored tools and dynamic handoff logic.
+This project is private and proprietary. All rights reserved.
