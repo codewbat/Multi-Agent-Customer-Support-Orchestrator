@@ -10,7 +10,7 @@ requires-python = ">=3.9"
 dependencies = [
     "langchain-openai>=0.3.11",
     "langgraph>=0.3.21",
-    "customer-support-swarm",
+    "customer-support-system",
     "langchain>=0.3.21",
 ]
 
