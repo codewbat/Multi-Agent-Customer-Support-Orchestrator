@@ -45,8 +45,8 @@ graph TD
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/customer-support-system.git
-   cd customer-support-system
+   git clone https://github.com/codewbat/Multi-Agent-Customer-Support-Orchestrator.git
+   cd Multi-Agent-Customer-Support-Orchestrator
    ```
 
 2. **Set up a virtual environment:**
