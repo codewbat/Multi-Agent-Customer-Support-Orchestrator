@@ -6,9 +6,6 @@ build-backend = "pdm.backend"
 name = "customer-support-swarm"
 version = "0.1.0"
 description = "A multi-agent customer support swarm system based on LangGraph Swarm"
-authors = [
-    { name = "Ishu Singh" },
-]
 license = "MIT"
 readme = "README.md"
 requires-python = ">=3.10"

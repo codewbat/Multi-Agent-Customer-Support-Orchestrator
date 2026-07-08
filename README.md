@@ -88,4 +88,4 @@ python run_customer_support.py
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 * **Original Library**: [langchain-ai/langgraph-swarm-py](https://github.com/langchain-ai/langgraph-swarm-py) (MIT License)
-* **Modifications & Extensions**: Copyright (c) 2026 Ishu Singh. Added Triage, Refund, and Technical Support agents with custom tools and dynamic handoff logic.
+* **Modifications & Extensions**: Added custom Triage, Refund, and Technical Support agents with tailored tools and dynamic handoff logic.
